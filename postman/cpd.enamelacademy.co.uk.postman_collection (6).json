@@ -1,0 +1,866 @@
+{
+  "info": {
+    "_postman_id": "1b60c6b4-8918-4e4f-9c7f-3dfd0a8fc18a",
+    "name": "cpd.enamelacademy.co.uk",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "10805675"
+  },
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseURL}}/wp-json/reactapi/v1/register?first_name=APi user test&last_name=APi user test&email=apiusertes111@gmail.com&password=APIuser&role=dentist",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "wp-json",
+            "reactapi",
+            "v1",
+            "register"
+          ],
+          "query": [
+            {
+              "key": "first_name",
+              "value": "APi user test"
+            },
+            {
+              "key": "last_name",
+              "value": "APi user test"
+            },
+            {
+              "key": "email",
+              "value": "apiusertes111@gmail.com"
+            },
+            {
+              "key": "password",
+              "value": "APIuser"
+            },
+            {
+              "key": "role",
+              "value": "dentist"
+            }
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// LOG_RESPONSE",
+              "const name = pm.info.requestName;",
+              "const status = pm.response.code;",
+              "const body = pm.response.text();",
+              "const max = 1200;",
+              "const out = body.length > max ? body.slice(0, max) + \"...<truncated>\" : body;",
+              "console.log(`=== ${name} [${status}] ===`);",
+              "console.log(out);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseURL}}/wp-json/reactapi/v1/login?email=apiusertes111@gmail.com&password=newpassword@123",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "wp-json",
+            "reactapi",
+            "v1",
+            "login"
+          ],
+          "query": [
+            {
+              "key": "email",
+              "value": "apiusertes111@gmail.com"
+            },
+            {
+              "key": "password",
+              "value": "newpassword@123"
+            }
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Capture JWT token from login response",
+              "try {",
+              "  const body = pm.response.json();",
+              "  const token = body.token || (body.data && (body.data.token || body.data.jwt)) || body.jwt;",
+              "  if (token) {",
+              "    pm.environment.set(\"token\", token);",
+              "    pm.globals.set(\"token\", token);",
+              "    pm.test(\"Saved token\", () => pm.expect(token).to.be.a(\"string\"));",
+              "  } else {",
+              "    pm.test(\"Token not found in login response\", () => { throw new Error(\"Missing token in response\"); });",
+              "  }",
+              "} catch (e) {",
+              "  pm.test(\"Login response parse error\", () => { throw e; });",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// LOG_RESPONSE",
+              "const name = pm.info.requestName;",
+              "const status = pm.response.code;",
+              "const body = pm.response.text();",
+              "const max = 1200;",
+              "const out = body.length > max ? body.slice(0, max) + \"...<truncated>\" : body;",
+              "console.log(`=== ${name} [${status}] ===`);",
+              "console.log(out);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get Users Logins Detail",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseURL}}/wp-json/reactapi/v1/user",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "wp-json",
+            "reactapi",
+            "v1",
+            "user"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// LOG_RESPONSE",
+              "const name = pm.info.requestName;",
+              "const status = pm.response.code;",
+              "const body = pm.response.text();",
+              "const max = 1200;",
+              "const out = body.length > max ? body.slice(0, max) + \"...<truncated>\" : body;",
+              "console.log(`=== ${name} [${status}] ===`);",
+              "console.log(out);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update User Profile",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "{{baseURL}}/wp-json/reactapi/v1/user/update?first_name=update first name",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "wp-json",
+            "reactapi",
+            "v1",
+            "user",
+            "update"
+          ],
+          "query": [
+            {
+              "key": "first_name",
+              "value": "update first name"
+            }
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// LOG_RESPONSE",
+              "const name = pm.info.requestName;",
+              "const status = pm.response.code;",
+              "const body = pm.response.text();",
+              "const max = 1200;",
+              "const out = body.length > max ? body.slice(0, max) + \"...<truncated>\" : body;",
+              "console.log(`=== ${name} [${status}] ===`);",
+              "console.log(out);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update User Password",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseURL}}/wp-json/reactapi/v1/user/change-password?current_password=%23X1caidz*oHJ$ISJ$RTml5%23Y&new_password=newpassword@123",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "wp-json",
+            "reactapi",
+            "v1",
+            "user",
+            "change-password"
+          ],
+          "query": [
+            {
+              "key": "current_password",
+              "value": "#X1caidz*oHJ$ISJ$RTml5#Y",
+              "type": "text"
+            },
+            {
+              "key": "new_password",
+              "value": "newpassword@123",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// LOG_RESPONSE",
+              "const name = pm.info.requestName;",
+              "const status = pm.response.code;",
+              "const body = pm.response.text();",
+              "const max = 1200;",
+              "const out = body.length > max ? body.slice(0, max) + \"...<truncated>\" : body;",
+              "console.log(`=== ${name} [${status}] ===`);",
+              "console.log(out);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseURL}}/wp-json/reactapi/v1/dashboard",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "wp-json",
+            "reactapi",
+            "v1",
+            "dashboard"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// LOG_RESPONSE",
+              "const name = pm.info.requestName;",
+              "const status = pm.response.code;",
+              "const body = pm.response.text();",
+              "const max = 1200;",
+              "const out = body.length > max ? body.slice(0, max) + \"...<truncated>\" : body;",
+              "console.log(`=== ${name} [${status}] ===`);",
+              "console.log(out);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard stats",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseURL}}/wp-json/reactapi/v1/dashboard/stats",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "wp-json",
+            "reactapi",
+            "v1",
+            "dashboard",
+            "stats"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// LOG_RESPONSE",
+              "const name = pm.info.requestName;",
+              "const status = pm.response.code;",
+              "const body = pm.response.text();",
+              "const max = 1200;",
+              "const out = body.length > max ? body.slice(0, max) + \"...<truncated>\" : body;",
+              "console.log(`=== ${name} [${status}] ===`);",
+              "console.log(out);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard Continue-learning",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseURL}}/wp-json/reactapi/v1/dashboard/continue-learning",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "wp-json",
+            "reactapi",
+            "v1",
+            "dashboard",
+            "continue-learning"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// LOG_RESPONSE",
+              "const name = pm.info.requestName;",
+              "const status = pm.response.code;",
+              "const body = pm.response.text();",
+              "const max = 1200;",
+              "const out = body.length > max ? body.slice(0, max) + \"...<truncated>\" : body;",
+              "console.log(`=== ${name} [${status}] ===`);",
+              "console.log(out);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get courses by ID",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseURL}}/wp-json/reactapi/v1/dashboard/courses/14",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "wp-json",
+            "reactapi",
+            "v1",
+            "dashboard",
+            "courses",
+            "14"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// LOG_RESPONSE",
+              "const name = pm.info.requestName;",
+              "const status = pm.response.code;",
+              "const body = pm.response.text();",
+              "const max = 1200;",
+              "const out = body.length > max ? body.slice(0, max) + \"...<truncated>\" : body;",
+              "console.log(`=== ${name} [${status}] ===`);",
+              "console.log(out);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get course library",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseURL}}/wp-json/reactapi/v1/courses/library",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "wp-json",
+            "reactapi",
+            "v1",
+            "courses",
+            "library"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// LOG_RESPONSE",
+              "const name = pm.info.requestName;",
+              "const status = pm.response.code;",
+              "const body = pm.response.text();",
+              "const max = 1200;",
+              "const out = body.length > max ? body.slice(0, max) + \"...<truncated>\" : body;",
+              "console.log(`=== ${name} [${status}] ===`);",
+              "console.log(out);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get course details for library by Course ID or slug",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseURL}}/wp-json/reactapi/v1/courses/?id=561",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "wp-json",
+            "reactapi",
+            "v1",
+            "courses",
+            ""
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "561"
+            }
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// LOG_RESPONSE",
+              "const name = pm.info.requestName;",
+              "const status = pm.response.code;",
+              "const body = pm.response.text();",
+              "const max = 1200;",
+              "const out = body.length > max ? body.slice(0, max) + \"...<truncated>\" : body;",
+              "console.log(`=== ${name} [${status}] ===`);",
+              "console.log(out);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get ongoing courses",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseURL}}/wp-json/reactapi/v1/courses/ongoing",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "wp-json",
+            "reactapi",
+            "v1",
+            "courses",
+            "ongoing"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// LOG_RESPONSE",
+              "const name = pm.info.requestName;",
+              "const status = pm.response.code;",
+              "const body = pm.response.text();",
+              "const max = 1200;",
+              "const out = body.length > max ? body.slice(0, max) + \"...<truncated>\" : body;",
+              "console.log(`=== ${name} [${status}] ===`);",
+              "console.log(out);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get all course categories",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseURL}}/wp-json/reactapi/v1/courses/categories",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "wp-json",
+            "reactapi",
+            "v1",
+            "courses",
+            "categories"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// LOG_RESPONSE",
+              "const name = pm.info.requestName;",
+              "const status = pm.response.code;",
+              "const body = pm.response.text();",
+              "const max = 1200;",
+              "const out = body.length > max ? body.slice(0, max) + \"...<truncated>\" : body;",
+              "console.log(`=== ${name} [${status}] ===`);",
+              "console.log(out);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get available filter",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseURL}}/wp-json/reactapi/v1/courses/filters",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "wp-json",
+            "reactapi",
+            "v1",
+            "courses",
+            "filters"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// LOG_RESPONSE",
+              "const name = pm.info.requestName;",
+              "const status = pm.response.code;",
+              "const body = pm.response.text();",
+              "const max = 1200;",
+              "const out = body.length > max ? body.slice(0, max) + \"...<truncated>\" : body;",
+              "console.log(`=== ${name} [${status}] ===`);",
+              "console.log(out);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Enroll user in a course by userid",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseURL}}/wp-json/reactapi/v1/courses/enroll/561",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "wp-json",
+            "reactapi",
+            "v1",
+            "courses",
+            "enroll",
+            "561"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// LOG_RESPONSE",
+              "const name = pm.info.requestName;",
+              "const status = pm.response.code;",
+              "const body = pm.response.text();",
+              "const max = 1200;",
+              "const out = body.length > max ? body.slice(0, max) + \"...<truncated>\" : body;",
+              "console.log(`=== ${name} [${status}] ===`);",
+              "console.log(out);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "User logout",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseURL}}/wp-json/reactapi/v1/logout",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "wp-json",
+            "reactapi",
+            "v1",
+            "logout"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// LOG_RESPONSE",
+              "const name = pm.info.requestName;",
+              "const status = pm.response.code;",
+              "const body = pm.response.text();",
+              "const max = 1200;",
+              "const out = body.length > max ? body.slice(0, max) + \"...<truncated>\" : body;",
+              "console.log(`=== ${name} [${status}] ===`);",
+              "console.log(out);"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseURL",
+      "value": "",
+      "type": "default"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  }
+}
